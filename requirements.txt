@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pymongo
+python-multipart
+pypdf
+pinecone
+langchain-google-genai
+passlib[bcrypt]
+pyjwt
+streamlit
+requests
+PyPdf2
+python-dotenv
+

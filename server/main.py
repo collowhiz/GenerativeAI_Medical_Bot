@@ -1,0 +1,30 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from .auth.route import router as auth_router
+from .reports.route import router as report_router
+from .diagnosis.route import router as diagnosis_router
+from .chat.route import router as chat_router
+
+
+app=FastAPI(title="Medical ChatBot")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+
+app.include_router(auth_router)
+app.include_router(report_router)
+app.include_router(diagnosis_router)
+app.include_router(chat_router)
+
+# The scaffold home route for now
+@app.get("/")
+def home():
+    return {
+        "message": "Medical ChatBot API is running",
+        "available_routes": ["/auth/login", "/auth/signup"]
+    }
